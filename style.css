@@ -253,7 +253,7 @@ body.is-presenting .slide.is-current-slide {
 }
 
 @page {
-    size: A4 landscape;
+    size: 297mm 210mm;
     margin: 0;
 }
 

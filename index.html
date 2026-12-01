@@ -54,7 +54,8 @@
             <div class="print-modal-header">
                 <div>
                     <h3 id="print-modal-title">PDF 인쇄 설정 (가로 PPT)</h3>
-                    <p class="print-modal-desc">체크박스를 선택한 순서대로 Summary와 프로젝트 슬라이드가 배치됩니다.</p>
+                    <p class="print-modal-desc">체크박스를 선택한 순서대로 Summary와 프로젝트 슬라이드가 배치됩니다. (인쇄 대상은 반드시 <strong>PDF로
+                            저장</strong> 선택)</p>
                 </div>
                 <button type="button" class="print-modal-close" id="close-print-modal-btn"
                     aria-label="닫기">&times;</button>
@@ -502,7 +503,8 @@
                     <h3 class="ppt-section-title">기여한 부분 및 성과</h3>
                     <ul>
                         <li><strong>모델 구조 실험 및 조정:</strong> Depthwise Separable Conv CNN (7→12→8블록) 비교 및 MobileNetV4
-                            <span class="hl">앞단 컨벌루션 레이어 2곳 stride 2→1 조정</span>(64×64 공간 정보 보존) 후 전 층 파인튜닝</li>
+                            <span class="hl">앞단 컨벌루션 레이어 2곳 stride 2→1 조정</span>(64×64 공간 정보 보존) 후 전 층 파인튜닝
+                        </li>
                         <li><strong>INT8 배포 성과:</strong> QAT → TorchScript → Torch-TensorRT(INT8) 컴파일,
                             MobileNetV4-Conv-Small 기준 <span class="hl">정확도 74.32%</span>, 모델 추론 <span class="hl">1.87
                                 ms</span>, <span class="hl">GPU 메모리 10.93 MB</span></li>
@@ -781,7 +783,8 @@
                                 FP16</span> 구축 및 위험물 검출 전용 모델 학습</li>
                         <li><strong>음성 AI Agent:</strong>
                             <code>openWakeWord → Silero VAD → Whisper → Gemini Tool Calling → Edge TTS</code> 및 WSS 영상
-                            송신 통합</li>
+                            송신 통합
+                        </li>
                         <li><strong>지연 개선:</strong> STT 결과 Gemini 전송~TTS 전달 구간 지연 <span class="hl">3.05초 →
                                 0.97초(68.2%↓)</span></li>
                     </ul>
@@ -790,7 +793,8 @@
         </div>
 
         <div class="slide-footer">
-            <span class="slide-footer-tech">사용 기술: Python · YOLO · TensorRT · ByteTrack · Whisper · VAD · LLM Agent · ROS
+            <span class="slide-footer-tech">사용 기술: Python · YOLO · TensorRT · ByteTrack · Whisper · VAD · LLM Agent ·
+                ROS
                 2</span>
             <div class="slide-footer-links">
                 <a class="outline-pill"
@@ -922,7 +926,8 @@
         </div>
 
         <div class="slide-footer">
-            <span class="slide-footer-tech">사용 기술: Python · ROS 2 · Nav2 · OR-Tools · Isaac Sim · FastAPI · PostgreSQL · Docker
+            <span class="slide-footer-tech">사용 기술: Python · ROS 2 · Nav2 · OR-Tools · Isaac Sim · FastAPI · PostgreSQL ·
+                Docker
                 · GitLab CI</span>
             <span class="slide-num">11 / 14</span>
         </div>
