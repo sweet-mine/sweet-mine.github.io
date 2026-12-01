@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="이시행 포트폴리오 — 비전 AI, LLM 에이전트, 엣지 추론, ROS 2 로보틱스 및 백엔드 시스템 통합 개발자">
+    <meta name="description" content="이시행 포트폴리오 — 비전 AI, LLM 에이전트, Edge 추론, ROS 2 로보틱스 및 백엔드 시스템 통합 개발자">
     <meta property="og:title" content="이시행 | 포트폴리오">
     <meta property="og:description" content="AI와 시스템을 현장 서비스로 통합하는 개발자 이시행 포트폴리오">
     <meta property="og:type" content="website">
@@ -867,7 +867,7 @@
     <div class="page project-page project-page--overview lumi-project" id="project-lumi" data-project="lumi">
         <div class="project-header">
             <h1>AI 실내 안전 동행 로봇 — Lumi</h1>
-            <p class="project-subtitle">저시력자를 위한 실시간 엣지 비전 및 음성 AI Agent</p>
+            <p class="project-subtitle">저시력자를 위한 실시간 Edge Vision 및 음성 AI Agent</p>
             <div class="project-meta">
                 <div class="project-facts">
                     <span class="project-team">팀 프로젝트 · 6명</span>
@@ -892,7 +892,7 @@
                 <span class="kpi-label">광주 2반 1등 수상</span>
             </div>
             <div class="kpi-chip">
-                <span class="kpi-value">TensorRT FP16 엣지 통합</span>
+                <span class="kpi-value">TensorRT FP16 Edge 통합</span>
                 <span class="kpi-label">YOLO26s · ByteTrack · 표지판 모델</span>
             </div>
         </div>
@@ -910,25 +910,22 @@
 
         <div class="project-section">
             <h3>개요</h3>
-            <p>저시력 보행자의 음성 질의·목적지 요청을 Jetson 엣지 비전·음성 AI Agent로 처리해 ROS 2 주행과 연동하는 실내 보행 보조 로봇
+            <p>저시력 보행자의 음성 질의, 목적지 요청을 온디바이스 Edge Vision 및 음성 AI Agent로 처리해 ROS 2 주행과 연동하는 실내 보행 보조 로봇
             </p>
         </div>
 
         <div class="project-section">
             <h3>기여한 부분 및 성과</h3>
             <ul>
-                <li><strong>엣지 비전:</strong> Jetson Orin Nano Super 환경 <span class="hl">YOLO26s
+                <li><strong>Edge Vision:</strong> Jetson Orin Nano Super 환경 <span class="hl">YOLO26s
                         TensorRT
-                        FP16</span>·ByteTrack 및
-                    청소 표지판 전용 모델(3프레임 주기, <span class="hl">임계값 0.5→0.7 현장 튜닝</span>) 구축</li>
+                        FP16</span> 구축 및 위험물 검출 전용 모델 학습
                 <li><strong>음성 AI Agent:</strong>
                     <code>openWakeWord → Silero VAD → Whisper → Gemini Tool Calling → Edge TTS</code>
                     및 WSS
                     영상 송신 통합
                 </li>
-                <li><strong>주행 연동 · 지연 개선:</strong> <span class="hl">목적지 도구→UDP 브리지→ROS 2 토픽 발행
-                        연동</span> /
-                    STT 결과
+                <li><strong>지연 개선:</strong> STT 결과
                     Gemini 전송~TTS 전달 구간 지연
                     <span class="hl">3.05초 → 0.97초(68.2%↓)</span>
                 </li>
@@ -953,12 +950,11 @@
                 <div class="trouble-card">
                     <div class="trouble-title">1. LLM 추론 및 잡음 환경 발화 종료 대기 병목 개선</div>
                     <div class="trouble-rows">
-                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>응답 지연
-                                피드백 분석 결과, LLM
-                                과다 thinking 연산 및 실내 소음 속 발화 종료 대기가 주요 병목</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>사용자에게 음성 응답이 느리다는
+                                피드백을 받아 분석한 결과, LLM의 과다한 연산 및 실내 소음 속 발화 종료 인식 대기가 주요 병목임을 파악</span></div>
                         <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>Gemini
                                 thinking
-                                비활성화·출력 256토큰·최근 10메시지 제한 / 적응형 무음 판정 + Silero VAD로 음성
+                                옵션 비활성화, 출력 256토큰, 컨택스트 제한 및 Silero VAD로 음성
                                 구간만 전사</span>
                         </div>
                         <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>STT 결과
@@ -972,17 +968,16 @@
                 <div class="trouble-card">
                     <div class="trouble-title">2. 탐지 좌표의 직관적 안내 변환 및 과거 관측 환각 방지</div>
                     <div class="trouble-rows">
-                        <div class="trouble-row"><span class="t-tag t-tag--problem">과제</span><span>픽셀
-                                좌표만으로는 저시력 사용자 안내
-                                한계 / 오래된 탐지가 현재 장애물로 오안내될 위험</span></div>
-                        <div class="trouble-row"><span
-                                class="t-tag t-tag--action">구현</span><span><code>DetectionStore</code>
-                                내
-                                현재 객체·최근 60초 이력
-                                분리, 좌·정면·우 방향·화면 점유율 거리감·카메라 상태·최신성 함께 전달</span></div>
-                        <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>도구 결과
-                                근거 기반 음성 안내 정합성
-                                확보 및 과거 관측 혼선 차단</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--problem">과제</span><span>평면 픽셀
+                                좌표만으로는 저시력 사용자에게 위험 물체 거리, 방향 안내에
+                                한계점 발생</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--action">구현</span><span>
+                                현재 객체와 최근 60초 간의 발견 이력
+                                분리 후 물체의 방향과 거리감, 카메라 상태, 탐지 시간을 함께 전달</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>음성 안내 근거 확보 및 발견 이력
+                                저장을
+                                통한 혼선 방지</span>
+                        </div>
                     </div>
                 </div>
                 <div class="trouble-visual">
@@ -1015,7 +1010,7 @@
     <div class="page project-page project-page--overview" id="project-kinderbot" data-project="kinderbot">
         <div class="project-header">
             <h1>어린이집 교보재 준비 로봇 — KinderBot</h1>
-            <p class="project-subtitle">웹 작업 요청을 자율주행·정밀 도킹·로봇팔 조작으로 연결한 통합 오케스트레이션</p>
+            <p class="project-subtitle">교사를 위한 웹 작업 요청–자율주행–모방학습 기반 로봇팔 조작 통합 시스템</p>
             <div class="project-meta">
                 <div class="project-facts">
                     <span class="project-team">팀 프로젝트 · 6명 · 팀장</span>
@@ -1053,27 +1048,22 @@
 
         <div class="project-section">
             <h3>개요</h3>
-            <p>보육 교사의 웹 작업 요청을 자율주행·정밀 도킹·로봇팔 조작으로 연결해 보관 선반 교보재를 수업 테이블 지정 위치에 자동 배치하는 통합 로봇 시스템</p>
+            <p>보육 교사의 웹 작업 요청을 로봇 조작으로 연결해 선반에 보관된 교보재를 지정된 수업 테이블 위치에 자동으로 배치하는 통합 로봇 시스템</p>
         </div>
 
         <div class="project-section">
             <h3>기여한 부분 및 성과</h3>
             <ul>
-                <li><strong>팀장 · 핵심 구현:</strong> 교사 웹(FastAPI·PostgreSQL) 요청을 주행·도킹·조작 모듈로 조율하는 <span class="hl">ROS
+                <li><strong>핵심 구현:</strong> 교사의 요청을 자율주행 및 로봇팔 모듈로 조율하는 <span class="hl">ROS
                         2
                         Task
                         Manager</span> 및 웹 연동 시뮬레이터 구현</li>
-                <li><strong>경로 · 웹 시뮬레이션 연동:</strong> <span class="hl">Nav2 구간 비용 행렬–OR-Tools 방문 순서 최적화</span>
-                    연동 및
-                    웹
-                    시뮬레이터 지도·경로 플래너·진행 상태 실시간
-                    반영</li>
-                <li><strong>인식 · 배포 인프라:</strong> 교보재 YOLO 데이터셋·학습/추론 도구 및 <span class="hl">Docker·GitLab CI
+                <li><strong>경로 최적화:</strong> <span class="hl">Nav2 구간 비용 행렬–OR-Tools 방문 순서 최적화</span>
+                    연동</li>
+                <li><strong>인식 · 배포 인프라:</strong> 교보재 YOLO 데이터셋 학습, 추론 및 <span class="hl">Docker·GitLab CI
                         파이프라인</span> 구성</li>
-                <li><strong>검증 및 범위 구분:</strong> 웹 연동 IK 반복 시험 <span class="hl">2회 연속 4/4 완료(약 6분 15초, 재시도
-                        0회)</span> /
-                    실물
-                    SO-101 SmolVLA 시연(데이터 1,433개·Sim-to-Real)은 팀 확장 성과</li>
+                <li><strong>2026 Fly Asia 전시 부스 참가:</strong>
+                    SO-101 SmolVLA 시연(데이터 1,433개·Sim-to-Real)</li>
             </ul>
         </div>
 
@@ -1095,12 +1085,12 @@
                 <div class="trouble-card">
                     <div class="trouble-title">1. 물품별 왕복 이동 및 반복 도킹 비효율 해소</div>
                     <div class="trouble-rows">
-                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>초기
-                                교보재 입력 순서별
-                                선반 왕복으로
-                                매 품목마다 정밀 도킹 반복 → 전체 작업 시간 증가</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>초기에
+                                입력된 교보재 순서에 따라
+                                매 품목마다 선반을 왕복으로 이동하여
+                                정밀 도킹 반복, 이에 따라 전체 작업 시간 크게 증가</span></div>
                         <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>Task
-                                Manager 내
+                                Manager 내에서
                                 <strong>동일 선반 물품 연속 수거</strong> 순서 재구성 및 OR-Tools 주행 비용 행렬 최적화 연동</span>
                         </div>
                         <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>불필요한
@@ -1119,26 +1109,6 @@
                             <img src="images/kinderbot_path_after.png" alt="최적화 후 동일 선반 연속 수거 경로">
                             <figcaption>개선 후: 동일 선반 연속 수거 + OR-Tools 경로 최적화 (약 6분)</figcaption>
                         </figure>
-                    </div>
-                </div>
-            </div>
-
-            <div class="trouble-module">
-                <div class="trouble-card">
-                    <div class="trouble-title">2. 수거·배치 상태 추적 분리 및 웹 실시간 동기화</div>
-                    <div class="trouble-rows">
-                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>로봇
-                                바구니 적재와 수업
-                                테이블 안착
-                                완료가 미구분될 경우, 웹 화면에서 작업 누락·중단 단계 판별 불가</span></div>
-                        <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>Task
-                                Manager와
-                                FastAPI·PostgreSQL 간 수거 완료·배치 완료 이벤트를 분리 기록하고 웹 진행 상태에 실시간 반영</span>
-                        </div>
-                        <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>품목별
-                                수거·배치 진행
-                                상태 추적 정합성
-                                확보 및 작업 완료 여부 즉시 확인 가능</span></div>
                     </div>
                 </div>
             </div>
