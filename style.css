@@ -1087,6 +1087,22 @@ a:hover {
     height: 58mm;
 }
 
+#project-kinderbot-detail .project-section {
+    margin-bottom: 0.48rem;
+}
+
+#project-kinderbot-detail .trouble-module {
+    margin-bottom: 0.55rem;
+}
+
+#project-kinderbot-detail .trouble-visual .visual-grid .visual-figure img {
+    height: 46mm;
+}
+
+#project-kinderbot-detail .arch-visual .visual-figure img {
+    height: 64mm;
+}
+
 /* Project Tech Stack */
 .project-tech {
     display: flex;
@@ -1184,7 +1200,8 @@ a:hover {
     .visual-grid--edge .visual-figure img,
     .visual-grid--edge .visual-figure--wide img,
     .trouble-visual .visual-figure img,
-    .trouble-visual .visual-grid .visual-figure img {
+    .trouble-visual .visual-grid .visual-figure img,
+    #project-kinderbot-detail .arch-visual .visual-figure img {
         height: auto;
         max-height: 250px;
     }
