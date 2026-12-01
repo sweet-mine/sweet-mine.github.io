@@ -634,19 +634,17 @@
                         <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>자체
                                 CNN
                                 모델은
-                                정확도 52.85% 한계 /
-                                MobileNetV4-Medium은
-                                추론 속도(2.78
-                                ms) 및 메모리(33.98 MB) 사용</span></div>
-                        <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>학습
-                                정확도 단독 비교
-                                대신 Jetson
+                                정확도 52.85% 한계에 봉착함 /
+                                MobileNetV4-Medium은 정확도가 높지만
+                                느린 추론 속도(2.78
+                                ms) 및 많은 메모리(33.98 MB) 사용</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>Jetson
                                 실기체에서 정확도, 추론 속도, GPU
                                 메모리, 전력 사용량 동시 측정 후 비교</span>
                         </div>
                         <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>Medium
                                 대비
-                                정확도 1.67%p 차이로
+                                정확도 1.67%p 낮지만
                                 <strong>추론 속도 0.91 ms, 메모리
                                     23.05 MB
                                     절감</strong>한
@@ -680,8 +678,8 @@
                 <div class="trouble-card">
                     <div class="trouble-title">2. 64×64 저해상도 입력 대응을 위한 사전학습 모델 레이어 조정</div>
                     <div class="trouble-rows">
-                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>ImageNet(224×224)
-                                사전학습 MobileNetV4에 64×64 입력을 그대로 적용 시 초반 stride=2 다운샘플링으로 공간 특징 손실 우려</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>ImageNet(224×224)이
+                                사전학습된 MobileNetV4에 64×64 입력을 그대로 적용 시 과도한 다운샘플링으로 공간 특징 손실 우려</span></div>
                         <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>분류기 헤드를 200클래스로 교체하고
                                 앞단 컨벌루션 레이어 2곳의 <code>stride</code>를
                                 2→1로 변경 후 풀파인튜닝</span></div>
@@ -716,8 +714,7 @@
     <div class="page project-page project-page--overview" id="project-golf" data-project="golf">
         <div class="project-header">
             <h1>AI 기반 골프공 품질 관리 시스템 — Eagle Eye</h1>
-            <p class="project-subtitle">파손 골프공 현장 수집·비전 검출·로봇팔 분류·AMR 운반 및 웹 관제
-                통합</p>
+            <p class="project-subtitle">파손 골프공 비전 검출, 로봇팔 분류, AMR 운반 및 웹 관제 시스템</p>
             <div class="project-meta">
                 <div class="project-facts">
                     <span class="project-team">팀 프로젝트 · 3명 · 팀장</span>
@@ -738,7 +735,7 @@
         <div class="kpi-strip">
             <div class="kpi-chip">
                 <span class="kpi-value">3.82MB → 약 1.7KB</span>
-                <span class="kpi-label">관제 첫 화면 초기 전송량 99.96% 감소</span>
+                <span class="kpi-label">통계 페이지 첫 화면 초기 전송량 99.96% 감소</span>
             </div>
             <div class="kpi-chip">
                 <span class="kpi-value">SSAFY 1학기 최우수상</span>
@@ -746,7 +743,7 @@
             </div>
             <div class="kpi-chip">
                 <span class="kpi-value">실물 파손 공 약 100개</span>
-                <span class="kpi-label">매장 10곳+ 직접 방문 · 약 300장 학습</span>
+                <span class="kpi-label">매장 10곳 직접 방문, 약 300장 촬영</span>
             </div>
         </div>
 
@@ -763,26 +760,26 @@
 
         <div class="project-section">
             <h3>개요</h3>
-            <p>스크린골프장 파손 공 현장 수집·비전 검출부터 로봇팔 분류·AMR 운반·웹 관제 및 음성 AI Agent까지 통합한
+            <p>비전 검출부터 로봇팔 분류, AMR 운반, 웹 관제 및 음성 AI Agent까지 통합한
                 품질 관리 시스템</p>
         </div>
 
         <div class="project-section">
             <h3>기여한 부분 및 성과</h3>
             <ul>
-                <li><strong>현장 데이터 · CV:</strong> 스크린골프장 10곳+ 직접 방문해 <span class="hl">실물 파손 공 약 100개
-                        확보·촬영</span>, 약
+                <li><strong>현장 데이터 확보 및 CV:</strong> 스크린골프장 10곳+ 직접 방문해 <span class="hl">실물 파손 공 약 100개
+                        확보 및 촬영</span>, 약
                     300장(7:2:1)으로
                     <span class="hl">YOLO26-small 학습</span>
                 </li>
-                <li><strong>팀장 · 시스템 통합:</strong> <span class="hl">웹 관제
-                        백엔드(FastAPI·WebSocket)</span>, 음성 Agent, <span class="hl">TurtleBot3
-                        AMR(Nav2) 제어</span>, 불량 이력
-                    API 명세 및 <span class="hl">전체 통합</span> 담당</li>
-                <li><strong>로봇팔 연동 경계:</strong> 컨베이어·Dobot 로봇팔 제어는 팀원 담당, 검출부
+                <li><strong>팀장, 시스템 통합:</strong> <span class="hl">웹 관제
+                        백엔드(FastAPI·WebSocket)</span>, 음성 Agent,
+                    AMR 제어, 불량 이력
+                    API 명세 및 통합 담당</li>
+                <li><strong>로봇팔 연동 경계:</strong> 팀원이 담당한 컨베이어 벨트, 로봇팔 제어부에
                     <span class="hl">불량
-                        판정·바운딩 박스 중심 좌표
-                        전달</span>로 분류·적재 연동
+                        판정 및 바운딩 박스 중심 좌표를
+                        전달</span>하여 분류, 적재 과정 연동
                 </li>
             </ul>
         </div>
@@ -807,14 +804,11 @@
                     <div class="trouble-title">1. 관제 대시보드 초기 로딩 및 네트워크
                         트래픽 병목 해소</div>
                     <div class="trouble-rows">
-                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>첫
-                                화면 진입 시 DB 전체
-                                이력+Base64 이미지(약 3.82MB) 일괄 조회 및 클라이언트 통계
-                                연산으로 로딩 지연</span></div>
+                        <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>통계 화면 진입 시 DB 전체
+                                이력+Base64 이미지(약 3.82MB) 일괄 조회하여 로딩 지연</span></div>
                         <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>목록
-                                API 이미지 제외·페이지네이션
-                                적용, 방·날짜별 통계 서버 집계 및 상세 클릭 시 이미지 Lazy
-                                Loading 분리</span></div>
+                                API에 페이지네이션
+                                적용, 이미지 Lazy Loading 적용, 통계 계산 책임을 클라이언트에서 서버로 위임</span></div>
                         <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>초기
                                 페이지 네트워크 전송량
                                 <strong>3.82MB → 약 1.7KB (99.96%
@@ -837,20 +831,18 @@
                         (하이브리드 분리)</div>
                     <div class="trouble-rows">
                         <div class="trouble-row"><span class="t-tag t-tag--problem">문제</span><span>노트북(RTX
-                                4050) 로컬
-                                LLM(Gemma4:e2b) 제어 에이전트 실행 시 평균 30초 이상
+                                4050) 환경에서 로컬
+                                LLM 에이전트 실행 시 평균 30초 이상
                                 추론 지연</span></div>
                         <div class="trouble-row"><span class="t-tag t-tag--action">해결</span><span>음성
-                                전사(Faster Whisper
-                                <code>base</code>, CPU INT8)만 로컬 유지,
-                                자연어·Tool Calling 추론은
+                                인식(Faster Whisper)만 로컬 추론 유지,
+                                자연어 입력 및 Tool Calling 추론은
                                 GPT-4o-mini API로 분리</span>
                         </div>
                         <div class="trouble-row"><span class="t-tag t-tag--result">결과</span><span>일반
                                 텍스트 응답 <strong>2초
-                                    이내</strong>, STT·복수 제어 도구 호출 포함 응답
-                                <strong>7초 이내</strong>
-                                단축</span></div>
+                                    이내</strong>, Tool Calling 포함 E2E 응답 속도
+                                <strong>7초</strong> 이내로 단축</span></div>
                     </div>
                 </div>
             </div>
