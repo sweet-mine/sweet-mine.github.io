@@ -1,24 +1,26 @@
-/* Universal Engineering Portfolio Stylesheet */
+/* Editorial Landscape PPT Portfolio Stylesheet */
 :root {
-    --ink: #0f172a;
-    --body: #475569;
-    --muted: #64748b;
-    --accent: #4f46e5;
-    --accent-2: #3b82f6;
-    --accent-soft: #eef2ff;
-    --accent-border: #c7d2fe;
-    --border: #e2e8f0;
-    --surface: #f8fafc;
-    --surface-alt: #f1f5f9;
-    --warn-bg: #fff7ed;
-    --warn-fg: #c2410c;
-    --warn-border: #fed7aa;
-    --award-bg: #fef3c7;
-    --award-fg: #92400e;
-    --award-border: #fde68a;
-    --ok-bg: #ecfdf5;
-    --ok-fg: #047857;
-    --ok-border: #a7f3d0;
+    --bg-canvas: #ebe6de;
+    --bg-slide: #faf8f4;
+    --surface: #ffffff;
+    --surface-warm: #f3efe8;
+    --ink: #1c1917;
+    --body: #44403c;
+    --muted: #78716c;
+    --rule: #e5e0d8;
+    --rule-strong: #d6cfc4;
+    --accent: #a63429;
+    --accent-soft: #f9eeec;
+    --accent-border: #d9a19a;
+    --ok-bg: #eef7f1;
+    --ok-fg: #1d6b45;
+    --ok-border: #b8dec8;
+    --warn-bg: #fdf2e9;
+    --warn-fg: #9c4a1a;
+    --warn-border: #ecc8ac;
+    --award-bg: #fbf4e4;
+    --award-fg: #8c5a12;
+    --award-border: #e7d19e;
 }
 
 * {
@@ -30,223 +32,284 @@
 html {
     scroll-behavior: smooth;
     width: 100%;
-    max-width: 100%;
     overflow-x: hidden;
 }
 
 body {
     width: 100%;
-    max-width: 100%;
     overflow-x: hidden;
     font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #f1f5f9;
+    background-color: var(--bg-canvas);
     color: var(--body);
-    line-height: 1.6;
+    line-height: 1.55;
     letter-spacing: -0.015em;
     word-break: keep-all;
     overflow-wrap: break-word;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-bottom: 24px;
+    padding-bottom: 36px;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
-/* Floating Web Navigation */
-.floating-nav {
+/* Floating Navigation */
+.ppt-nav {
     position: sticky;
     top: 12px;
-    z-index: 100;
+    z-index: 200;
     display: flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.4rem 0.65rem;
+    gap: 0.3rem;
+    padding: 0.4rem 0.7rem;
     margin-top: 14px;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(250, 248, 244, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule-strong);
     border-radius: 9999px;
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 26px -8px rgba(28, 25, 23, 0.12);
     max-width: calc(100vw - 24px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
-.floating-nav a {
+.ppt-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.ppt-nav a {
     font-size: 0.78rem;
     font-weight: 600;
     color: var(--muted);
-    padding: 0.28rem 0.65rem;
+    padding: 0.28rem 0.62rem;
     border-radius: 9999px;
     white-space: nowrap;
+    text-decoration: none;
     transition: background-color 0.15s, color 0.15s;
 }
 
-.floating-nav a:hover {
+.ppt-nav a:hover,
+.ppt-nav a.is-active {
     background-color: var(--accent-soft);
     color: var(--accent);
-    text-decoration: none;
 }
 
-.floating-nav .nav-divider {
+.nav-divider {
     width: 1px;
     height: 16px;
-    background-color: var(--border);
+    background-color: var(--rule-strong);
     margin: 0 0.15rem;
     flex-shrink: 0;
 }
 
-.print-btn {
+.view-switch {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    border: none;
-    background: var(--accent);
-    color: #ffffff;
+    padding: 2px;
+    border-radius: 9999px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule-strong);
+    flex-shrink: 0;
+}
+
+.ppt-nav .view-switch-item {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.58rem;
+    border-radius: 9999px;
+    color: var(--muted);
+    line-height: 1.3;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.ppt-nav .view-switch-item:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.ppt-nav .view-switch-item.is-active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.12);
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    border: 1px solid var(--accent-border);
+    background: var(--surface);
+    color: var(--accent);
     font-family: inherit;
     font-size: 0.78rem;
     font-weight: 600;
-    padding: 0.32rem 0.8rem;
+    padding: 0.3rem 0.76rem;
     border-radius: 9999px;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: background-color 0.15s;
+    transition: background-color 0.15s, color 0.15s;
 }
 
-.print-btn:hover {
-    background: #4338ca;
+.nav-btn:hover {
+    background: var(--accent-soft);
 }
 
-/* A4 Page Frame */
-.page {
+.nav-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.nav-btn--primary:hover {
+    background: #8a2920;
+    border-color: #8a2920;
+    color: #ffffff;
+}
+
+/* Presentation Mode Controls */
+.present-hud {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.85rem;
+    background: rgba(28, 25, 23, 0.88);
+    color: #faf8f4;
+    border-radius: 9999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+body.is-presenting {
+    padding-bottom: 0;
+    background: #1c1917;
+    min-height: 100vh;
+    justify-content: center;
+}
+
+body.is-presenting .ppt-nav {
+    display: none;
+}
+
+body.is-presenting .present-hud {
+    display: flex;
+}
+
+body.is-presenting .slide {
+    display: none;
+    margin: 0 auto;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+
+body.is-presenting .slide.is-current-slide {
+    display: flex;
+}
+
+.hud-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.28rem 0.68rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.hud-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.hud-counter {
+    min-width: 58px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: #e7e5e4;
+}
+
+/* Landscape A4 PPT Slide Frame (297mm x 210mm) */
+.slide {
     display: flex;
     flex-direction: column;
-    width: 210mm;
-    min-height: 297mm;
-    padding: 15mm 17mm 12mm 17mm;
-    margin: 10mm auto;
-    background: #ffffff;
-    box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.1);
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    border-radius: 12px;
+    width: 297mm;
+    height: 210mm;
+    padding: 13mm 16mm 10mm 16mm;
+    margin: 9mm auto;
+    background: var(--bg-slide);
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    box-shadow: 0 18px 40px -14px rgba(28, 25, 23, 0.14);
     position: relative;
+    overflow: hidden;
 }
 
 @page {
-    size: A4;
+    size: A4 landscape;
     margin: 0;
 }
 
 @media print {
     body {
-        background-color: #ffffff;
+        background: var(--bg-slide);
         padding-bottom: 0;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
-
-    .floating-nav,
-    .print-modal-backdrop {
-        display: none !important;
-    }
-
+    .ppt-nav,
+    .present-hud,
+    .print-modal-backdrop,
     .print-excluded {
         display: none !important;
     }
 
-    .page {
-        width: 210mm;
-        height: 297mm;
-        min-height: 297mm;
+    .slide {
+        display: flex !important;
+        width: 297mm;
+        height: 210mm;
         margin: 0;
-        padding: 14mm 16mm 11mm 16mm;
-        box-shadow: none;
+        padding: 12.5mm 15.5mm 9.5mm 15.5mm;
         border: none;
         border-radius: 0;
+        box-shadow: none;
         break-after: page;
         page-break-after: always;
         overflow: hidden;
     }
 
-    .page:last-of-type,
-    .page.is-last-print-page {
+    .slide:last-of-type,
+    .slide.is-last-print-slide {
         break-after: auto;
         page-break-after: auto;
     }
-
-    .profile-header .name {
-        background: none;
-        -webkit-background-clip: initial;
-        -webkit-text-fill-color: initial;
-        color: var(--ink);
-    }
 }
 
 .print-excluded {
     display: none !important;
 }
 
-.print-excluded {
-    display: none !important;
-}
-
-/* Typography */
-h1,
-h2,
-h3,
-h4 {
+/* Typography & Shared Editorial Elements */
+h1, h2, h3, h4 {
     color: var(--ink);
-    line-height: 1.3;
+    line-height: 1.25;
 }
 
-h2 {
-    font-size: 1.38rem;
-    font-weight: 700;
-    margin: 1.1rem 0 0.75rem;
-    position: relative;
-    padding-bottom: 0.35rem;
-    letter-spacing: -0.015em;
+a {
+    color: var(--accent);
+    text-decoration: none;
 }
 
-h2::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 34px;
-    height: 3.5px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    border-radius: 2px;
-}
-
-h3 {
-    font-size: 1.22rem;
-    font-weight: 700;
-    margin: 0.9rem 0 0.42rem;
-}
-
-h4 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #1e293b;
-}
-
-p,
-li {
-    font-size: 1.03rem;
-    color: var(--body);
-    word-break: keep-all;
-    text-wrap: pretty;
-}
-
-ul {
-    padding-left: 1.2rem;
-}
-
-li {
-    margin-bottom: 0.34rem;
+a:hover {
+    text-decoration: underline;
 }
 
 strong {
@@ -254,1019 +317,852 @@ strong {
     color: var(--ink);
 }
 
+code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--surface-warm);
+    color: var(--ink);
+    padding: 0.06rem 0.3rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+}
+
 .hl {
     font-weight: 700;
     color: var(--ink);
-    background: linear-gradient(120deg, rgba(199, 210, 254, 0.52) 0%, rgba(199, 210, 254, 0.52) 100%);
+    background: linear-gradient(120deg, rgba(166, 52, 41, 0.13) 0%, rgba(166, 52, 41, 0.13) 100%);
     background-repeat: no-repeat;
     background-size: 100% 38%;
-    background-position: 0 88%;
+    background-position: 0 90%;
     padding: 0 2px;
 }
 
-code {
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 0.92rem;
-    background: var(--surface-alt);
-    color: #1e293b;
-    padding: 0.05rem 0.32rem;
-    border-radius: 4px;
+.accent-bar {
+    width: 46px;
+    height: 2.8px;
+    background: var(--accent);
+    border-radius: 2px;
 }
 
-a {
-    color: var(--accent-2);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.15s;
-}
-
-a:hover {
-    color: #1d4ed8;
-    text-decoration: underline;
-}
-
-/* Page 1: Profile & Intro */
-.profile-header-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.72rem;
-    margin-bottom: 0.45rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-}
-
-.profile-header {
+.slide-footer {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
     display: flex;
     align-items: center;
-    gap: 1.65rem;
-}
-
-.profile-image {
-    width: 104px;
-    height: 104px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #ffffff;
-    box-shadow: 0 10px 25px -6px rgba(15, 23, 42, 0.14);
-    flex-shrink: 0;
-}
-
-.profile-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.profile-header .name {
-    font-size: 2.4rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #0f172a 0%, #4338ca 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 0.3rem;
-}
-
-.profile-header .title {
-    display: inline-block;
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    padding: 0.24rem 0.86rem;
-    border-radius: 9999px;
-    margin-bottom: 0.52rem;
-    letter-spacing: -0.01em;
-}
-
-.contact-info {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.35rem;
-    font-size: 0.92rem;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8rem;
     color: var(--muted);
 }
 
-.contact-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.contact-item i {
-    color: var(--accent);
-    font-size: 0.92rem;
-}
-
-/* Skills */
-.skills-matrix {
+.slide-footer-tech {
     display: flex;
-    flex-direction: column;
-    gap: 0.36rem;
-    margin-bottom: 0.4rem;
-}
-
-.skill-row {
-    display: grid;
-    grid-template-columns: 198px 1fr;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-.skill-row:last-child {
-    border-bottom: none;
-}
-
-.skill-row .skill-badge {
-    justify-self: start;
-    padding: 0.26rem 0.66rem;
-    font-size: 0.9rem;
-}
-
-.skill-desc {
-    font-size: 1rem;
-    line-height: 1.52;
-    color: var(--body);
-    word-break: keep-all;
-    text-wrap: pretty;
-}
-
-.skill-badge {
-    background: #ffffff;
-    color: #334155;
-    border: 1px solid var(--border);
-    padding: 0.22rem 0.62rem;
-    border-radius: 9999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.34rem;
-    line-height: 1.3;
-}
-
-.skill-badge i {
-    font-size: 0.98rem;
-}
-
-.skill-badge .skill-icon {
-    width: 1rem;
-    height: 1rem;
-    object-fit: contain;
-    flex-shrink: 0;
-    display: inline-block;
-}
-
-.skill-badge .py-icon {
-    color: #3776ab;
-}
-
-.skill-badge .ai-icon {
-    color: var(--accent);
-}
-
-/* Page 2: Experience & Research */
-.experience-page h2 {
-    margin-top: 0.35rem;
-    margin-bottom: 1.1rem;
-    font-size: 1.45rem;
-}
-
-.exp-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-}
-
-.exp-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3.5px solid var(--accent);
-    border-radius: 0 10px 10px 0;
-    padding: 0.88rem 1.08rem;
-}
-
-.exp-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
-    margin-bottom: 0.42rem;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-weight: 500;
 }
 
-.exp-head h4 {
-    font-size: 1.14rem;
-    font-weight: 700;
-    color: var(--ink);
+.slide-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
 }
 
-.exp-item .role {
-    font-size: 0.94rem;
+.slide-num {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.outline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.22rem 0.68rem;
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    background: var(--surface);
     color: var(--accent);
+    font-size: 0.78rem;
     font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.15s;
 }
 
-.exp-item ul {
-    margin-bottom: 0;
+.outline-pill:hover {
+    background: var(--accent-soft);
+    text-decoration: none;
 }
 
-.exp-item li {
-    font-size: 1.03rem;
-    line-height: 1.66;
-    margin-bottom: 0.36rem;
-}
-
-.exp-item li:last-child {
-    margin-bottom: 0;
-}
-
-.inline-link {
-    font-size: 0.94rem;
-    font-weight: 600;
-    margin-left: 0.3rem;
+.award-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.14rem 0.56rem;
+    border-radius: 9999px;
+    background: var(--award-bg);
+    color: var(--award-fg);
+    border: 1px solid var(--award-border);
+    font-size: 0.78rem;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-/* Education & Credentials Bottom Strip */
-.credentials-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
-    margin-top: 1.1rem;
-}
-
-.credential-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.7rem 0.95rem;
-}
-
-.credential-card h4 {
-    font-size: 0.86rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.22rem;
-}
-
-.credential-card p {
-    font-size: 1.02rem;
-    line-height: 1.48;
-    color: var(--ink);
-}
-
-.credential-sub {
-    display: block;
-    font-size: 0.94rem;
-    color: var(--body);
-    margin-top: 0.14rem;
-}
-
-/* Badges (Awards / Partner) */
-.award-pill,
 .partner-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.16rem 0.6rem;
+    padding: 0.14rem 0.56rem;
     border-radius: 9999px;
-    font-size: 0.82rem;
+    background: var(--surface-warm);
+    color: var(--body);
+    border: 1px solid var(--rule-strong);
+    font-size: 0.78rem;
     font-weight: 700;
     white-space: nowrap;
 }
 
-.award-pill {
-    background-color: var(--award-bg);
-    color: var(--award-fg);
-    border: 1px solid var(--award-border);
+/* ==================== SLIDE 1: COVER / PROFILE ==================== */
+.slide--cover {
+    justify-content: space-between;
 }
 
-.partner-pill {
-    background-color: var(--surface-alt);
-    color: #334155;
-    border: 1px solid #cbd5e1;
+.cover-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 0.85fr;
+    gap: 14mm;
+    flex: 1;
+    align-items: stretch;
+    padding-top: 4mm;
 }
 
-/* Page 3: Projects Summary Table */
-.summary-page h2 {
+.cover-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.1rem;
+    padding-right: 10mm;
+    border-right: 1px solid var(--rule);
+}
+
+.cover-name {
+    font-size: 3.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.55rem;
+}
+
+.cover-tagline {
+    font-size: 1.48rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 0.75rem;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+}
+
+.cover-block {
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--rule);
     margin-top: 0.25rem;
-    margin-bottom: 0.65rem;
-    font-size: 1.4rem;
 }
 
-.resume-table {
+.cover-block-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cover-edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.3rem;
+    font-size: 1.04rem;
+}
+
+.cover-edu-row strong {
+    font-size: 1.1rem;
+}
+
+.cover-edu-sub {
+    font-size: 0.96rem;
+    color: var(--muted);
+}
+
+.cover-cert-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.52rem;
+}
+
+.cover-cert-item {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.56rem 0.9rem;
+}
+
+.cover-cert-item strong {
+    display: block;
+    font-size: 0.98rem;
+}
+
+.cover-cert-item span {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.cover-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.cover-photo-frame {
     width: 100%;
-    table-layout: fixed;
+    max-width: 64mm;
+    aspect-ratio: 41 / 53;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    padding: 6px;
+    align-self: center;
+}
+
+.cover-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 6px;
+    display: block;
+}
+
+.cover-contact-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.96rem;
+}
+
+.cover-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--body);
+}
+
+.cover-contact-item i {
+    color: var(--accent);
+    width: 18px;
+    text-align: center;
+}
+
+.cover-contact-item a {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom: 1px solid var(--accent-border);
+}
+
+.cover-contact-item a:hover {
+    text-decoration: none;
+    border-bottom-color: var(--accent);
+}
+
+.cover-bottom-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.65rem;
+    padding-top: 0.65rem;
+}
+
+/* ==================== SLIDE HEADERS ==================== */
+.slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.slide-title {
+    font-size: 1.95rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+.slide-subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-top: 0.22rem;
+}
+
+/* ==================== SLIDE 2: TECHNICAL SKILLS ==================== */
+.skills-grid-ppt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem 2.2rem;
+    flex: 1;
+    align-content: center;
+}
+
+.skill-card-ppt {
+    padding: 0.72rem 0 0.8rem;
+    border-top: 1px solid var(--rule-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.skill-card-ppt::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2.2px;
+    background: var(--accent);
+    margin-bottom: 0.1rem;
+}
+
+.skill-badge-ppt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.skill-badge-ppt i {
+    font-size: 1.1rem;
+}
+
+.skill-badge-ppt .py-icon {
+    color: #3776ab;
+}
+
+.skill-badge-ppt .skill-icon {
+    width: 1.08rem;
+    height: 1.08rem;
+    object-fit: contain;
+}
+
+.skill-desc-ppt {
+    font-size: 0.96rem;
+    line-height: 1.52;
+    color: var(--body);
+    text-wrap: pretty;
+}
+
+/* ==================== SLIDE 3: EXPERIENCE & RESEARCH ==================== */
+.exp-grid-ppt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.95rem 1.25rem;
+    flex: 1;
+    align-content: center;
+}
+
+.exp-card-ppt {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.9rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+}
+
+.exp-card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding-bottom: 0.42rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.exp-card-head h4 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.exp-card-role {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.exp-card-ppt ul {
+    padding-left: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.36rem;
+}
+
+.exp-card-ppt li {
+    font-size: 0.93rem;
+    line-height: 1.54;
+    color: var(--body);
+    text-wrap: pretty;
+}
+
+.inline-link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-left: 0.28rem;
+    white-space: nowrap;
+}
+
+/* ==================== SLIDE 4: PROJECTS SUMMARY ==================== */
+.summary-table-ppt {
+    width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
     overflow: hidden;
-    border: 1px solid var(--border);
-    margin-bottom: 0.56rem;
-    font-size: 0.96rem;
-    background-color: #ffffff;
+    font-size: 0.87rem;
 }
 
-.resume-table th,
-.resume-table td {
-    border-bottom: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    padding: 0.34rem 0.56rem;
-    line-height: 1.4;
+.summary-table-ppt th {
+    background: var(--surface-warm);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 0.52rem 0.65rem;
+    border-bottom: 1px solid var(--rule-strong);
+    white-space: nowrap;
 }
 
-.resume-table tr:last-child th,
-.resume-table tr:last-child td {
+.summary-table-ppt td {
+    padding: 0.56rem 0.65rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+    color: var(--body);
+    line-height: 1.44;
+}
+
+.summary-table-ppt tbody tr:last-child td {
     border-bottom: none;
 }
 
-.resume-table th:last-child,
-.resume-table td:last-child {
-    border-right: none;
-}
-
-.resume-table th {
-    background-color: var(--surface);
-    color: #1e293b;
-    font-weight: 600;
-    text-align: left;
-}
-
-.resume-table td {
-    color: var(--body);
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-}
-
-.resume-table .proj-num {
-    background-color: var(--surface-alt);
-    color: var(--ink);
+.sum-num {
     text-align: center;
-    font-weight: 700;
-    padding-inline: 0.3rem;
-    vertical-align: middle;
+    font-weight: 800;
+    color: var(--accent);
+    width: 44px;
 }
 
-.resume-table .proj-num span {
+.sum-name {
+    width: 24%;
+}
+
+.sum-name strong {
     display: block;
-    white-space: nowrap;
-    line-height: 1.5;
+    font-size: 0.93rem;
+    margin-bottom: 0.16rem;
 }
 
-.resume-table .col-field {
-    white-space: nowrap;
-    text-align: center;
-}
-
-.summary-number-col {
-    width: 10%;
-}
-
-.summary-label-col {
+.sum-meta {
     width: 13%;
-}
-
-.summary-value-col {
-    width: 42%;
-}
-
-.summary-count-col {
-    width: 22%;
-}
-
-.summary-period {
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
-
-.summary-tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.28rem;
-}
-
-.summary-tech-tag {
-    display: inline-block;
-    background: var(--accent-soft);
-    color: #3730a3;
-    border: 1px solid var(--accent-border);
-    padding: 0.1rem 0.48rem;
-    border-radius: 9999px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    line-height: 1.32;
-    white-space: nowrap;
-}
-
-.summary-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.32rem;
-}
-
-.summary-title-main {
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 0.32rem;
-    min-width: 0;
-}
-
-.summary-title strong {
-    font-size: 0.96rem;
-    color: var(--ink);
-    white-space: nowrap;
-}
-
-.summary-title .award-pill,
-.summary-title .partner-pill {
-    font-size: 0.78rem;
-    padding: 0.08rem 0.44rem;
-}
-
-.summary-page-link {
-    flex-shrink: 0;
-    white-space: nowrap;
-    font-size: 0.84rem;
-    font-weight: 600;
-}
-
-/* Project Pages (Pages 4–11) */
-.project-header {
-    margin-bottom: 0.72rem;
-}
-
-.project-header h1 {
-    font-size: 1.82rem;
-    margin-bottom: 0.25rem;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    word-break: keep-all;
-}
-
-.project-subtitle {
-    font-size: 1.06rem;
-    line-height: 1.48;
-    color: var(--muted);
-    margin-bottom: 0.55rem;
-    text-wrap: balance;
-}
-
-.project-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.4rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.6rem;
     font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
 }
 
-.project-facts,
-.project-links {
+.sum-overview {
+    width: 27%;
+}
+
+.sum-role {
+    width: 26%;
+}
+
+.sum-link {
+    width: 78px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.sum-tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.24rem;
+    margin-top: 0.28rem;
+}
+
+.sum-tech-chip {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.06rem 0.4rem;
+    border-radius: 9999px;
+    background: var(--surface-warm);
+    color: var(--body);
+    border: 1px solid var(--rule);
+}
+
+/* ==================== PROJECT SLIDES (1/2 OVERVIEW) ==================== */
+.proj-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 0.42rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.proj-head h1 {
+    font-size: 1.72rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+.proj-meta-line {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.34rem;
-}
-
-.project-team {
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 0.16rem 0.52rem;
-    border-radius: 9999px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.project-facts .award-pill,
-.project-facts .partner-pill {
-    font-size: 0.8rem;
-    padding: 0.16rem 0.52rem;
-}
-
-.project-period {
+    gap: 0.45rem;
+    margin-top: 0.26rem;
+    font-size: 0.86rem;
     color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
 }
 
-.project-links {
-    flex-shrink: 0;
-}
-
-.project-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 0.18rem 0.54rem;
-    border-radius: 9999px;
-    color: var(--ink);
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.project-links a:hover {
-    border-color: var(--accent-2);
-    color: var(--accent-2);
-    text-decoration: none;
-}
-
-.project-links .yt-icon {
-    color: #dc2626;
-}
-
-/* Continuation Sub-Header (Page B) */
-.project-sub-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    border-bottom: 1.5px solid var(--border);
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.85rem;
-}
-
-.project-sub-title {
-    font-size: 1.26rem;
+.proj-step-badge {
+    font-size: 0.78rem;
     font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-}
-
-.project-sub-label {
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--muted);
-    margin-left: 0.45rem;
-}
-
-.page-step-badge {
-    background: var(--accent-soft);
     color: var(--accent);
+    background: var(--accent-soft);
     border: 1px solid var(--accent-border);
-    padding: 0.2rem 0.72rem;
+    padding: 0.16rem 0.62rem;
     border-radius: 9999px;
-    font-size: 0.84rem;
-    font-weight: 700;
     white-space: nowrap;
 }
 
-/* KPI Strip */
-.kpi-strip {
+.proj-overview-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.98fr;
+    gap: 8mm;
+    flex: 1;
+    min-height: 0;
+    align-items: start;
+}
+
+.proj-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 0;
+}
+
+.proj-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+    min-height: 0;
+}
+
+.ppt-visual-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.ppt-visual-pair--lumi {
+    grid-template-columns: 1.65fr 0.85fr;
+}
+
+.ppt-visual-pair--kinderbot {
+    grid-template-columns: 2.1fr 0.85fr;
+}
+
+.ppt-visual-pair--rppg {
+    grid-template-columns: 1.35fr 0.75fr;
+}
+
+.ppt-visual-pair--stack {
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.ppt-figure {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.ppt-figure img {
+    display: block;
+    width: 100%;
+    height: 62mm;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 5px;
+}
+
+.ppt-visual-pair--stack .ppt-figure img {
+    height: 48mm;
+}
+
+.ppt-visual-pair--tall .ppt-figure img {
+    height: 76mm;
+}
+
+.ppt-visual-pair--kinderbot .ppt-figure:nth-child(2) img {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+}
+
+.ppt-figure figcaption {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* KPI Row inside Right Column */
+.ppt-kpi-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
-    margin-bottom: 0.78rem;
+    gap: 0.5rem;
 }
 
-.kpi-chip {
+.ppt-kpi-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 0.48rem 0.62rem;
+    border: 1px solid var(--rule);
+    border-top: 2.5px solid var(--accent);
+    border-radius: 7px;
+    padding: 0.46rem 0.55rem;
     display: flex;
     flex-direction: column;
     gap: 0.14rem;
 }
 
-.kpi-value {
-    font-size: 1.1rem;
-    font-weight: 700;
+.ppt-kpi-val {
+    font-size: 0.94rem;
+    font-weight: 800;
     color: var(--accent);
     line-height: 1.25;
 }
 
-.kpi-label {
-    font-size: 0.84rem;
+.ppt-kpi-lbl {
+    font-size: 0.76rem;
     color: var(--muted);
-    line-height: 1.32;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
+    line-height: 1.3;
 }
 
-/* Captioned Visual Grids */
-.visual-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 0.9rem;
-}
-
-.visual-grid--kinderbot {
-    grid-template-columns: 2.5fr 1fr;
-}
-
-.visual-grid--lumi {
-    grid-template-columns: 1.45fr 0.85fr;
-}
-
-.visual-grid--golf {
-    grid-template-columns: 1fr 1fr;
-}
-
-.visual-grid--edge {
-    grid-template-columns: 1.08fr 1fr;
-}
-
-.visual-grid--rppg {
-    grid-template-columns: 1.35fr 0.75fr;
-}
-
-.visual-figure {
+/* Editorial Content Blocks */
+.ppt-section-block {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 6px;
+    gap: 0.36rem;
 }
 
-.visual-figure--wide {
-    grid-column: 1 / -1;
-}
-
-.visual-figure img {
-    display: block;
-    width: 100%;
-    height: 60mm;
-    object-fit: contain;
-    background-color: #ffffff;
-    border-radius: 6px;
-}
-
-.visual-grid--lumi .visual-figure img {
-    height: 60mm;
-}
-
-.visual-grid--golf .visual-figure img {
-    height: 76mm;
-}
-
-.visual-grid--kinderbot .visual-figure img {
-    height: 68mm;
-}
-
-.visual-grid--kinderbot .visual-figure:nth-child(2) img {
-    width: auto;
-    max-width: 100%;
-    margin: 0 auto;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-.visual-grid--edge .visual-figure img {
-    height: 58mm;
-}
-
-.visual-figure figcaption {
-    font-size: 0.84rem;
-    color: var(--muted);
-    text-align: center;
-    font-weight: 500;
-    line-height: 1.32;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-}
-
-/* Project Sections */
-.project-section {
-    margin-bottom: 0.75rem;
-}
-
-.project-section h3 {
+.ppt-section-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--ink);
+    padding-bottom: 0.24rem;
+    border-bottom: 1px solid var(--rule);
     display: flex;
     align-items: center;
-    font-size: 1.22rem;
-    margin: 0.5rem 0 0.42rem;
-    color: var(--ink);
+    gap: 0.45rem;
 }
 
-.project-section h3::before {
+.ppt-section-title::before {
     content: '';
     display: inline-block;
-    width: 5px;
-    height: 16px;
-    background: linear-gradient(180deg, var(--accent), var(--accent-2));
-    border-radius: 3px;
-    margin-right: 7px;
-    flex-shrink: 0;
+    width: 14px;
+    height: 2.5px;
+    background: var(--accent);
+    border-radius: 2px;
 }
 
-.project-section h3 .section-tag {
-    font-size: 0.86rem;
-    color: var(--warn-fg);
-    background-color: var(--warn-bg);
-    border: 1px solid var(--warn-border);
-    padding: 0.1rem 0.54rem;
-    border-radius: 9999px;
-    margin-left: 0.55rem;
-    font-weight: 600;
-}
-
-.project-page--overview .project-section p,
-.project-page--overview .project-section li {
-    font-size: 1.05rem;
-    line-height: 1.66;
-    margin-bottom: 0.48rem;
-}
-
-.project-section p,
-.project-section li {
-    font-size: 1.03rem;
-    line-height: 1.62;
-    margin-bottom: 0.34rem;
-}
-
-.project-section ul {
-    margin-bottom: 0;
-}
-
-.project-section li:last-child,
-.project-section p:last-child {
-    margin-bottom: 0;
-}
-
-/* Deep-Dive Troubleshooting Modules (Page B) */
-.trouble-module {
-    margin-bottom: 1rem;
-}
-
-.trouble-card {
-    border: 1px solid var(--border);
-    border-left: 3.5px solid var(--accent);
-    background: var(--surface);
-    border-radius: 0 8px 8px 0;
-    padding: 0.65rem 0.9rem;
-}
-
-.trouble-title {
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 0.38rem;
-    text-wrap: balance;
-}
-
-.trouble-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-}
-
-.trouble-row {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    align-items: baseline;
-    gap: 0.5rem;
-    font-size: 1.02rem;
-    line-height: 1.62;
+.ppt-section-block p {
+    font-size: 0.95rem;
+    line-height: 1.56;
     color: var(--body);
     text-wrap: pretty;
 }
 
-.t-tag {
+.ppt-section-block ul {
+    padding-left: 1.08rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.ppt-section-block li {
+    font-size: 0.94rem;
+    line-height: 1.54;
+    color: var(--body);
+    text-wrap: pretty;
+}
+
+.ppt-subtitle-callout {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 7px 7px 0;
+    padding: 0.55rem 0.78rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+/* ==================== PROJECT SLIDES (2/2 TROUBLESHOOTING) ==================== */
+.proj-detail-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 7mm;
+    flex: 1;
+    min-height: 0;
+    align-items: start;
+}
+
+.proj-detail-grid--wide-visual {
+    grid-template-columns: 0.96fr 1.04fr;
+}
+
+.proj-detail-grid--stacked {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+}
+
+.trouble-list-ppt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.trouble-card-ppt {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.68rem 0.88rem;
+}
+
+.trouble-card-ppt h4 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+}
+
+.trouble-rows-ppt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.trouble-row-ppt {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0.48rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--body);
+    text-wrap: pretty;
+}
+
+.t-badge {
     display: inline-block;
     text-align: center;
-    font-size: 0.84rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    padding: 0.08rem 0.36rem;
+    padding: 0.08rem 0.3rem;
     border-radius: 4px;
 }
 
-.t-tag--problem {
+.t-badge--problem {
     background: var(--warn-bg);
     color: var(--warn-fg);
     border: 1px solid var(--warn-border);
 }
 
-.t-tag--action {
+.t-badge--action {
     background: var(--accent-soft);
     color: var(--accent);
     border: 1px solid var(--accent-border);
 }
 
-.t-tag--result {
+.t-badge--result {
     background: var(--ok-bg);
     color: var(--ok-fg);
     border: 1px solid var(--ok-border);
 }
 
-.trouble-visual {
-    margin-top: 0.55rem;
-}
-
-.trouble-visual .visual-figure img {
-    height: 64mm;
-}
-
-#project-edge-ai-detail .trouble-module {
-    margin-bottom: 0.7rem;
-}
-
-#project-edge-ai-detail .trouble-visual .visual-figure img {
-    height: 36mm;
-}
-
-.trouble-visual .visual-grid {
-    margin-bottom: 0;
-}
-
-.trouble-visual .visual-grid .visual-figure img {
-    height: 58mm;
-}
-
-#project-kinderbot-detail .project-section {
-    margin-bottom: 0.48rem;
-}
-
-#project-kinderbot-detail .trouble-module {
-    margin-bottom: 0.55rem;
-}
-
-#project-kinderbot-detail .trouble-visual .visual-grid .visual-figure img {
-    height: 46mm;
-}
-
-#project-kinderbot-detail .arch-visual .visual-figure img {
-    height: 64mm;
-}
-
-/* Project Tech Stack */
-.project-tech {
+.detail-visual-col {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.38rem;
+    flex-direction: column;
+    gap: 0.55rem;
 }
 
-.project-tech .skill-badge {
-    font-size: 0.92rem;
-    padding: 0.26rem 0.72rem;
-    border-color: #cbd5e1;
+.detail-visual-col .ppt-figure img {
+    height: 62mm;
 }
 
-/* Flex Footer Page Number */
-.page-number {
-    margin-top: auto;
-    padding-top: 8px;
-    text-align: center;
-    font-size: 0.86rem;
-    color: #94a3b8;
-    font-weight: 500;
-    letter-spacing: 0.1em;
+.detail-visual-col--edge .ppt-figure img {
+    height: 44mm;
 }
 
-/* Responsive Web Layout */
-@media screen and (max-width: 900px) {
-    .floating-nav {
-        overflow-x: auto;
-        justify-content: flex-start;
-        scrollbar-width: none;
-        max-width: calc(100vw - 16px);
-    }
-
-    .floating-nav::-webkit-scrollbar {
-        display: none;
-    }
-
-    .page {
-        width: calc(100% - 16px);
-        max-width: calc(100vw - 16px);
-        min-width: 0;
-        min-height: auto;
-        padding: 20px 16px;
-        margin: 10px auto;
-    }
-
-    .page>* {
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .skill-row {
-        grid-template-columns: 1fr;
-        gap: 0.2rem;
-        padding: 0.28rem 0;
-    }
+.detail-visual-col--single .ppt-figure img {
+    height: 98mm;
 }
 
-@media screen and (max-width: 640px) {
-    .profile-header {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-    }
-
-    .profile-text {
-        align-items: center;
-        width: 100%;
-    }
-
-    .profile-header .title {
-        text-align: center;
-        font-size: 0.92rem;
-    }
-
-    .contact-info {
-        justify-content: center;
-    }
-
-    .credentials-grid,
-    .kpi-strip,
-    .visual-grid,
-    .visual-grid--kinderbot,
-    .visual-grid--lumi,
-    .visual-grid--golf,
-    .visual-grid--edge,
-    .visual-grid--rppg {
-        grid-template-columns: 1fr;
-    }
-
-    .visual-figure img,
-    .visual-grid--kinderbot .visual-figure img,
-    .visual-grid--lumi .visual-figure img,
-    .visual-grid--golf .visual-figure img,
-    .visual-grid--edge .visual-figure img,
-    .visual-grid--edge .visual-figure--wide img,
-    .trouble-visual .visual-figure img,
-    .trouble-visual .visual-grid .visual-figure img,
-    #project-kinderbot-detail .arch-visual .visual-figure img {
-        height: auto;
-        max-height: 250px;
-    }
-
-    .project-meta,
-    .project-sub-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .project-sub-label {
-        display: block;
-        margin-left: 0;
-        margin-top: 0.15rem;
-    }
-
-    .project-team,
-    .award-pill,
-    .partner-pill {
-        white-space: normal;
-    }
-
-    .resume-table {
-        font-size: 0.82rem;
-    }
-
-    .resume-table th,
-    .resume-table td {
-        padding: 0.34rem 0.42rem;
-    }
-
-    .summary-title {
-        flex-wrap: wrap;
-    }
-
-    .summary-title-main {
-        flex-wrap: wrap;
-    }
-
-    .summary-title strong {
-        white-space: normal;
-    }
-
-    .summary-period {
-        white-space: normal;
-    }
-
-    .summary-number-col {
-        width: 16%;
-    }
-
-    .summary-label-col {
-        width: 21%;
-    }
-
-    .summary-value-col {
-        width: 39%;
-    }
-
-    .summary-count-col {
-        width: 24%;
-    }
+.detail-visual-col--kinderbot .ppt-visual-pair .ppt-figure img {
+    height: 52mm;
 }
 
-/* PDF Print Configuration Modal */
+.detail-visual-col--kinderbot .arch-fig img {
+    height: 60mm;
+}
+
+.detail-visual-col--rppg .ppt-figure img {
+    height: 62mm;
+}
+
+/* ==================== PRINT MODAL ==================== */
 .print-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1275,9 +1171,8 @@ a:hover {
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(15, 23, 42, 0.45);
+    background: rgba(28, 25, 23, 0.48);
     backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
 }
 
 .print-modal-backdrop.is-open {
@@ -1288,11 +1183,11 @@ a:hover {
     width: min(520px, calc(100vw - 24px));
     max-height: calc(100vh - 32px);
     overflow-y: auto;
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: var(--bg-slide);
+    border: 1px solid var(--rule-strong);
     border-radius: 14px;
     padding: 1.25rem 1.35rem;
-    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+    box-shadow: 0 24px 48px -12px rgba(28, 25, 23, 0.3);
 }
 
 .print-modal-header {
@@ -1304,16 +1199,14 @@ a:hover {
 }
 
 .print-modal-header h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-size: 1.12rem;
+    font-weight: 800;
     color: var(--ink);
 }
 
 .print-modal-desc {
-    margin-top: 0.22rem;
-    font-size: 0.86rem;
-    line-height: 1.45;
+    margin-top: 0.2rem;
+    font-size: 0.84rem;
     color: var(--muted);
 }
 
@@ -1325,23 +1218,16 @@ a:hover {
     line-height: 1;
     cursor: pointer;
     padding: 0.1rem 0.3rem;
-    border-radius: 6px;
-}
-
-.print-modal-close:hover {
-    background: var(--surface-alt);
-    color: var(--ink);
 }
 
 .print-modal-actions {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.45rem;
     margin-bottom: 0.75rem;
 }
 
 .print-action-btn {
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule-strong);
     background: var(--surface);
     color: var(--ink);
     font-family: inherit;
@@ -1350,7 +1236,6 @@ a:hover {
     padding: 0.3rem 0.72rem;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.15s, border-color 0.15s;
 }
 
 .print-action-btn:hover {
@@ -1362,24 +1247,18 @@ a:hover {
 .print-option-list {
     display: flex;
     flex-direction: column;
-    gap: 0.48rem;
+    gap: 0.45rem;
 }
 
 .print-option {
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.62rem 0.78rem;
-    border: 1px solid var(--border);
+    padding: 0.6rem 0.78rem;
+    border: 1px solid var(--rule-strong);
     border-radius: 10px;
-    background: #ffffff;
-    cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s;
-}
-
-.print-option:hover {
-    border-color: var(--accent-border);
     background: var(--surface);
+    cursor: pointer;
 }
 
 .print-option:has(input:checked) {
@@ -1391,7 +1270,6 @@ a:hover {
     width: 17px;
     height: 17px;
     accent-color: var(--accent);
-    cursor: pointer;
     flex-shrink: 0;
 }
 
@@ -1410,7 +1288,7 @@ a:hover {
 }
 
 .print-order-badge.is-empty {
-    background: var(--surface-alt);
+    background: var(--surface-warm);
     color: var(--muted);
 }
 
@@ -1421,27 +1299,23 @@ a:hover {
 }
 
 .print-option-text strong {
-    font-size: 0.9rem;
-    line-height: 1.35;
+    font-size: 0.88rem;
     color: var(--ink);
 }
 
 .print-option-meta {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--muted);
-    line-height: 1.3;
 }
 
 .print-order-preview {
-    margin-top: 0.85rem;
-    padding: 0.62rem 0.82rem;
+    margin-top: 0.8rem;
+    padding: 0.6rem 0.8rem;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    font-size: 0.84rem;
-    line-height: 1.48;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-size: 0.82rem;
     color: var(--ink);
-    word-break: keep-all;
 }
 
 .print-modal-footer {
@@ -1454,33 +1328,54 @@ a:hover {
 .print-cancel-btn,
 .print-confirm-btn {
     font-family: inherit;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
-    padding: 0.48rem 0.95rem;
+    padding: 0.46rem 0.92rem;
     border-radius: 9px;
     cursor: pointer;
-    transition: background-color 0.15s;
 }
 
 .print-cancel-btn {
-    border: 1px solid var(--border);
-    background: #ffffff;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
     color: var(--body);
-}
-
-.print-cancel-btn:hover {
-    background: var(--surface-alt);
 }
 
 .print-confirm-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.38rem;
     border: none;
     background: var(--accent);
     color: #ffffff;
 }
 
-.print-confirm-btn:hover {
-    background: #4338ca;
+/* Responsive fallback for narrow viewports */
+@media screen and (max-width: 1180px) {
+    .slide {
+        width: calc(100vw - 20px);
+        height: auto;
+        min-height: auto;
+        padding: 24px 20px;
+    }
+
+    .cover-grid,
+    .skills-grid-ppt,
+    .exp-grid-ppt,
+    .proj-overview-grid,
+    .proj-detail-grid,
+    .proj-detail-grid--wide-visual {
+        grid-template-columns: 1fr;
+    }
+
+    .cover-left {
+        padding-right: 0;
+        border-right: none;
+    }
+
+    .ppt-figure img,
+    .detail-visual-col .ppt-figure img {
+        height: auto !important;
+        max-height: 280px;
+    }
 }
